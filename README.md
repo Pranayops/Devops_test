@@ -78,9 +78,4 @@ curl http://localhost:5000/health
 
 ## AI prompts used
 
-I used AI for guidance on Docker, Jenkins, Terraform, troubleshooting and README formatting.
-
-- "I have to do. Please guide me in systematic format."
-- "I'm new in this, so I need like completely beginner friendly everything."
-- "Just review my this file our Docker file."
-- "Guide me fully. I have to complete this."
+I used AI for guidance on Jenkins, Terraform, troubleshooting and README formatting.

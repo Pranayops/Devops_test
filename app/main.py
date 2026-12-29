@@ -16,7 +16,7 @@ ORDERS = [
 
 @app.route("/health")
 def health():
-    return jsonify(status="ook"), 200
+    return jsonify(status="ok"), 200
 
 
 @app.route("/orders")

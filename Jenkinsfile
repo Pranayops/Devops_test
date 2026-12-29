@@ -1,9 +1,10 @@
 pipeline {
   agent any
   environment {
-    AWS_REGION = 'us-east-1'
-    REGISTRY   = '342477303992.dkr.ecr.us-east-1.amazonaws.com'
-    IMAGE      = '342477303992.dkr.ecr.us-east-1.amazonaws.com/orders-service'
+    AWS_ACCOUNT_ID = credentials('aws-account-id')
+    AWS_REGION     = 'us-east-1'
+    REGISTRY       = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+    IMAGE          = "${REGISTRY}/orders-service"
   }
   stages {
     stage('Checkout') {
@@ -25,7 +26,7 @@ pipeline {
     }
     stage('Push to ECR') {
       steps {
-        withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-ecr']]) {
+        withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'AWS_CRED']]) {
           sh '''
             aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $REGISTRY
             docker push $IMAGE:$GIT_COMMIT

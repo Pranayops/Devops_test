@@ -5,3 +5,8 @@ __pycache__/
 .terraform/
 *.tfstate
 *.tfstate.*
+*.tfvars
+terraform/apply*.txt
+terraform/destroy*.txt
+.env
+*.pem
